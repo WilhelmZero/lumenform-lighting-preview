@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">LumeWoven symbol, single color</title>
-  <path d="M7 13 18 49 32 19 46 49 57 13" fill="none" stroke="#171717" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M13 13 25 41M51 13 39 41" fill="none" stroke="#171717" stroke-width="5.5" stroke-linecap="square"/>
+  <title id="title">LumeWoven LW light-path symbol, single color</title>
+  <path d="M9 10V50H24" fill="none" stroke="#171717" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M22 20 31 50 40 29 49 50 57 21" fill="none" stroke="#171717" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M56 11v5M61 15l-3 3" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="square"/>
 </svg>

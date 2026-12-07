@@ -6,7 +6,7 @@
 <?php wp_body_open(); ?>
 <?php if(is_front_page()): ?><div class="scroll-progress" aria-hidden="true"></div><?php endif; ?>
 <header class="site-header">
-<a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="LumeWoven home"><img class="brand-mark" src="<?php echo esc_url(get_stylesheet_directory_uri().'/assets/lumewoven-mark.svg'); ?>" alt="">LUMEWOVEN</a>
+<a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="LumeWoven home"><img class="brand-mark" src="<?php echo esc_url(get_stylesheet_directory_uri().'/assets/lumewoven-mark.svg?v=2'); ?>" alt="">LUMEWOVEN</a>
 <nav class="nav" aria-label="Main navigation">
 <?php if(has_nav_menu('primary')){wp_nav_menu(array('theme_location'=>'primary','container'=>false,'items_wrap'=>'%3$s','depth'=>1));}else{foreach(array('Products'=>'catalog','Applications'=>'applications','OEM / ODM'=>'process','Enquiry'=>'contact') as $label=>$anchor){echo '<a href="'.esc_url(home_url('/').'#'.$anchor).'">'.esc_html($label).'</a>';}} ?>
 </nav><a class="header-cta" href="mailto:sales1@lumewoven.com?subject=Product%20enquiry">Request a Quote ↗</a>

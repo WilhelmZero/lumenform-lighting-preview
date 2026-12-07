@@ -1,6 +1,6 @@
 # LUMEWOVEN identity
 
-The mark uses two crossing light paths to form a woven **W**. Warm champagne gold (`#E9BC83`) and ivory (`#F8F2E9`) match the site's dark architectural palette. It is flat, vector-based and remains legible at small sizes.
+The mark combines an architectural **L** with a continuous **W** light path. The lit terminal and two short rays suggest illumination without relying on a bulb pictogram. Warm champagne gold (`#E9BC83`) and ivory (`#F8F2E9`) match the site's dark architectural palette. The flat vector artwork also has a single-color form.
 
 - `lumewoven-mark.svg`: square symbol for favicon, social avatar and compact applications.
 - `lumewoven-logo.svg`: horizontal symbol and wordmark for a dark background.
