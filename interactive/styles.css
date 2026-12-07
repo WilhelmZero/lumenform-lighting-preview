@@ -65,3 +65,29 @@
 @media(max-width:950px){.d-category-grid article{min-height:300px}.d-category-grid article::before{left:48%}.d-category-grid article::after{background:linear-gradient(90deg,#f1eee8 0%,#f1eee8 42%,#f1eee8dd 55%,transparent 85%)}.d-category-grid h3,.d-category-grid p{max-width:66%}}
 @media(max-width:700px){.d-category-grid article{min-height:235px;padding:34px 22px}.d-category-grid article>span{top:21px;left:22px}.d-category-grid article::before{left:42%}.d-category-grid article::after{background:linear-gradient(90deg,#f1eee8 0%,#f1eee8 39%,#f1eee8dd 56%,transparent 91%)}.d-category-grid h3{font-size:26px;max-width:62%;margin:25px 0 8px}.d-category-grid p{max-width:58%;font-size:12px}.d-category-grid article>a{font-size:11px;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.d-category-grid article::before{transition:none}}
+/* Editorial lighting atlas: asymmetric photography with a restrained light-follow effect. */
+.d-catalog{background:#111616;color:#f6f0e8}
+.d-catalog .eyebrow{color:#d8b487}
+.d-catalog .lead{color:#c4c9c2}
+.d-catalog .section-heading{border-top:1px solid #ffffff3d;padding-top:24px}
+.d-category-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;border:0}
+.d-category-grid article{grid-column:span 7;min-height:455px;padding:34px;justify-content:flex-end;border:0;background:#1d211f;color:#fff;box-shadow:0 18px 36px #05090929}
+.d-category-grid article:nth-child(2),.d-category-grid article:nth-child(3){grid-column:span 5}
+.d-category-grid article::before{inset:0;filter:brightness(.78) saturate(.9);transform:scale(1);transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .75s}
+.d-category-grid article::after{background:radial-gradient(270px circle at var(--light-x,72%) var(--light-y,28%),#ffe0a92e,transparent 75%),linear-gradient(180deg,#080d0d7a 0%,transparent 35%,#080d0d42 54%,#080d0df2 100%)}
+.d-category-grid article:hover,.d-category-grid article:focus-within{background:#1d211f}
+.d-category-grid article:hover::before,.d-category-grid article:focus-within::before{transform:scale(1.055);filter:brightness(.98) saturate(1.02)}
+.d-category-grid article>span{top:29px;left:34px;color:#f7e8d1;border:1px solid #f7e8d180;padding:8px 10px;letter-spacing:.16em;font-size:10px;line-height:1}
+.d-category-grid h3{max-width:none;color:#fff;font-size:clamp(35px,3.4vw,52px);line-height:1.04;margin:0 0 12px;text-shadow:0 2px 20px #0008}
+.d-category-grid p{max-width:360px;color:#eee9e1;font-size:14px;line-height:1.5;margin:0 0 21px;text-shadow:0 2px 15px #000a}
+.lw-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;position:relative;z-index:2}
+.lw-card-actions a{display:inline-flex;align-items:center;color:#fff;font-size:12px;font-weight:700;min-height:39px;border-bottom:1px solid #ffffff9c}
+.lw-card-actions a:first-child{background:#e9c493;color:#251b17;border:1px solid #e9c493;padding:10px 12px}
+.lw-card-actions a:hover{color:#fff;border-color:#fff}
+.lw-card-actions a:first-child:hover{background:#f9d9aa;color:#251b17;border-color:#f9d9aa}
+.d-catalog-cta{border-bottom:1px solid #ffffff52}
+.d-catalog-cta p{color:#eee9df}
+.d-catalog-cta a{color:#e9c493;border-bottom-color:#e9c493}
+@media(max-width:950px){.d-category-grid{grid-template-columns:1fr}.d-category-grid article,.d-category-grid article:nth-child(2),.d-category-grid article:nth-child(3){grid-column:auto;min-height:410px}.d-category-grid article::before{left:0}.d-category-grid article::after{background:radial-gradient(270px circle at var(--light-x,72%) var(--light-y,28%),#ffe0a92e,transparent 75%),linear-gradient(180deg,#080d0d59 0%,transparent 38%,#080d0de8 100%)}.d-category-grid h3,.d-category-grid p{max-width:430px}}
+@media(max-width:700px){.d-catalog .section-heading{padding-top:20px}.d-category-grid{gap:10px}.d-category-grid article,.d-category-grid article:nth-child(2),.d-category-grid article:nth-child(3){min-height:390px;padding:24px}.d-category-grid article>span{top:22px;left:24px}.d-category-grid h3{font-size:37px;max-width:none;margin:0 0 9px}.d-category-grid p{max-width:320px;color:#f6f1ea;font-size:13px;margin-bottom:17px}.lw-card-actions{gap:6px 14px}.lw-card-actions a{font-size:11px}.d-catalog-cta{padding:24px 0}.d-catalog-cta a{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.d-category-grid article::before{transition:none}}
