@@ -44,16 +44,64 @@ add_filter('the_content',function($content){
         ),
         $content
     );
-    return preg_replace('~<a\b[^>]*class="[^"]*hero-text-link[^"]*"[^>]*>.*?</a>~is','',$content,1);
+    $content=preg_replace('~<a\b[^>]*class="[^"]*hero-text-link[^"]*"[^>]*>.*?</a>~is','',$content,1);
+    $enhancements=file_get_contents(get_stylesheet_directory().'/home-enhancements.html');
+    if($enhancements){
+        $enhancements=str_replace('{{LF_ASSET}}assets/light-lab-',esc_url(get_stylesheet_directory_uri().'/assets/light-lab-'),$enhancements);
+        $enhancements=str_replace('{{LF_ASSET}}',esc_url(get_template_directory_uri().'/assets/'),$enhancements);
+        preg_match('~<section class="section lw-light-lab"[\s\S]*?</section>~',$enhancements,$lab);
+        preg_match('~<section class="section lw-finder"[\s\S]*?</section>~',$enhancements,$finder);
+        preg_match('~<section class="section lw-planning"[\s\S]*?</section>~',$enhancements,$planning);
+        if(!str_contains($content,'id="light-lab"') && !empty($lab[0])){$content=str_replace('<section class="section d-catalog"',$lab[0]."\n".'<section class="section d-catalog"',$content);}
+        if(!str_contains($content,'id="product-finder"') && !empty($finder[0])){$content=str_replace('<section class="section d-process"',$finder[0]."\n".'<section class="section d-process"',$content);}
+        if(!str_contains($content,'id="planning"') && !empty($planning[0])){$content=str_replace('<section class="d-enquiry"',$planning[0]."\n".'<section class="d-enquiry"',$content);}
+    }
+    return str_replace('href="cob-led-strip.html"','href="'.esc_url(lf_page_url('cob-led-strip')).'"',$content);
 },12);
 add_action('wp_enqueue_scripts',function(){
     wp_dequeue_style('lf-theme');
     wp_deregister_style('lf-theme');
     wp_enqueue_style('lw-refinements',get_stylesheet_uri(),array('lf-layout'),'1.3.1');
-    wp_enqueue_style('lw-ui',get_stylesheet_directory_uri().'/assets/ui.css',array('lw-refinements'),'1.2.0');
-    wp_enqueue_script('lw-ui',get_stylesheet_directory_uri().'/assets/ui.js',is_front_page()?array('lf-interactions'):array(),'1.2.0',true);
+    wp_enqueue_style('lw-ui',get_stylesheet_directory_uri().'/assets/ui.css',array('lw-refinements'),'1.3.0');
+    if(is_front_page()){wp_enqueue_style('lw-enhancements',get_stylesheet_directory_uri().'/assets/enhancements.css',array('lw-ui'),'1.0.0');}
+    wp_enqueue_script('lw-ui',get_stylesheet_directory_uri().'/assets/ui.js',is_front_page()?array('lf-interactions'):array(),'1.3.0',true);
+    if(is_front_page()){
+        wp_localize_script('lw-ui','LumewovenUI',array('imageBase'=>get_template_directory_uri().'/assets/assets/','ajaxUrl'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('lw_enquiry')));
+    }
 },30);
 add_action('wp_enqueue_scripts',function(){
     if(!is_front_page()){return;}
-    wp_add_inline_script('lf-interactions',"const enquiryForm=document.querySelector('#d-enquiry-form');if(enquiryForm){const direct=document.createElement('p');direct.className='d-direct-email';direct.innerHTML='Prefer email? <a href=\"mailto:sales1@lumewoven.com\">sales1@lumewoven.com</a>';enquiryForm.append(direct);}",'after');
+    wp_add_inline_script('lf-interactions',"const enquiryForm=document.querySelector('#d-enquiry-form');if(enquiryForm&&!enquiryForm.querySelector('.d-direct-email')){const direct=document.createElement('p');direct.className='d-direct-email';direct.innerHTML='Prefer email? <a href=\"mailto:sales1@lumewoven.com\">sales1@lumewoven.com</a>';enquiryForm.append(direct);}",'after');
 },20);
+
+add_action('init',function(){
+    register_post_type('lw_enquiry',array('labels'=>array('name'=>'Project enquiries','singular_name'=>'Project enquiry'),'public'=>false,'show_ui'=>true,'show_in_menu'=>true,'menu_icon'=>'dashicons-email-alt','supports'=>array('title','editor'),'capability_type'=>'post'));
+});
+
+function lw_send_enquiry(){
+    $nonce=isset($_POST['nonce'])?sanitize_text_field(wp_unslash($_POST['nonce'])):'';
+    if(!wp_verify_nonce($nonce,'lw_enquiry')){wp_send_json_error(array('message'=>'Please refresh the page and try again.'),403);}
+    if(!empty($_POST['website'])){wp_send_json_success(array('message'=>'Received.'));}
+    $name=isset($_POST['name'])?sanitize_text_field(wp_unslash($_POST['name'])):'';
+    $email=isset($_POST['email'])?sanitize_email(wp_unslash($_POST['email'])):'';
+    $company=isset($_POST['company'])?sanitize_text_field(wp_unslash($_POST['company'])):'';
+    $product=isset($_POST['product'])?sanitize_text_field(wp_unslash($_POST['product'])):'Not sure yet';
+    $quantity=isset($_POST['quantity'])?sanitize_text_field(wp_unslash($_POST['quantity'])):'';
+    $details=isset($_POST['details'])?sanitize_textarea_field(wp_unslash($_POST['details'])):'';
+    $allowed=array('Not sure yet','LED Strip','COB LED Strip','LED Neon Flex','LED Sheet');
+    if(!in_array($product,$allowed,true)){$product='Not sure yet';}
+    if(!$name||!is_email($email)||!$company||!$details||strlen($details)>5000){wp_send_json_error(array('message'=>'Please complete the required fields.'),400);}
+    $limit_key='lw_form_'.md5($_SERVER['REMOTE_ADDR']??'unknown');
+    if(get_transient($limit_key)){wp_send_json_error(array('message'=>'Please wait a moment before sending another enquiry.'),429);}
+    $body="Name: $name\nEmail: $email\nCompany: $company\nProduct: $product\nQuantity / project size: $quantity\n\nProject details:\n$details";
+    $entry=wp_insert_post(array('post_type'=>'lw_enquiry','post_status'=>'private','post_title'=>wp_trim_words($company.' — '.$product,12,''),'post_content'=>$body),true);
+    if(is_wp_error($entry)||!$entry){wp_send_json_error(array('message'=>'We could not save your enquiry. Please email us directly.'),500);}
+    update_post_meta($entry,'_lw_email',$email);
+    update_post_meta($entry,'_lw_product',$product);
+    set_transient($limit_key,1,MINUTE_IN_SECONDS);
+    $sent=wp_mail('sales1@lumewoven.com','LumeWoven enquiry — '.$company,$body,array('Reply-To: '.$name.' <'.$email.'>'));
+    update_post_meta($entry,'_lw_email_notification',$sent?'sent':'failed');
+    wp_send_json_success(array('message'=>'Your enquiry has been received.'));
+}
+add_action('wp_ajax_nopriv_lw_send_enquiry','lw_send_enquiry');
+add_action('wp_ajax_lw_send_enquiry','lw_send_enquiry');

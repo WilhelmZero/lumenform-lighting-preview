@@ -85,7 +85,7 @@ add_action('wp_enqueue_scripts', function () {
 });
 add_action('admin_notices',function(){
     if(!current_user_can('edit_theme_options')){return;}
-    echo '<div class="notice notice-info"><p>LumeWoven: edit Home and the four product pages under Pages. Content is stored in Custom HTML blocks; preserve class names and IDs when editing. The enquiry form remains a preview and does not send email.</p></div>';
+    echo '<div class="notice notice-info"><p>LumeWoven: edit Home and the four product pages under Pages. Content is stored in Custom HTML blocks; preserve class names and IDs when editing. Project enquiries are saved under Project enquiries, with email notification handled by the active LumeWoven child theme.</p></div>';
 });
 
 // Keep the WordPress title in sync with the renamed brand without changing custom titles.

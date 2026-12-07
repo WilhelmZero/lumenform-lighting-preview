@@ -29,13 +29,23 @@ const pages = {
       <div class="container d-application-content"><div class="d-app-copy reveal"><span class="eyebrow">Lighting in real spaces</span><h2 class="serif" id="applications-title">Make every arrival<br>feel considered.</h2><p id="d-app-description">Layered LED lighting gives hospitality interiors warmth, direction and a sense of welcome.</p><div class="d-app-products"><span>Explore for this space</span><strong id="d-app-products">COB LED Strip · LED Neon Flex</strong></div><a class="button button-solid" href="#contact">Discuss a project →</a></div>
       <div class="d-scene-nav" role="group" aria-label="Choose an application scene"><button class="active" data-d-scene="hospitality" aria-pressed="true"><span>01</span> Hospitality</button><button data-d-scene="retail" aria-pressed="false"><span>02</span> Retail</button><button data-d-scene="exterior" aria-pressed="false"><span>03</span> Exterior</button></div></div>
     </section>
+    <section class="section lw-light-lab" id="light-lab" aria-labelledby="light-lab-title"><div class="container lw-lab-layout">
+      <div class="lw-lab-copy reveal"><span class="eyebrow">Light effect lab</span><h2 class="serif" id="light-lab-title">See what the light changes.</h2><p>Move the handle to compare the same interior with and without integrated linear lighting. The difference is in how the ceiling, surfaces and circulation read together.</p><div class="lw-lab-note"><strong>Hospitality interior</strong><span>Concealed lines and joinery details</span></div><a class="lw-text-link" href="cob-led-strip.html">Explore COB LED Strip</a></div>
+      <div class="lw-lab-visual reveal"><div class="lw-lab-compare" style="--split:50%"><img class="lw-lab-base" src="assets/light-lab-ambient.webp" alt="Hospitality interior in ambient daylight without integrated LED lighting" loading="lazy"><img class="lw-lab-lit" src="assets/light-lab-illuminated.webp" alt="Same hospitality interior with warm integrated LED lines illuminated" loading="lazy"><span class="lw-lab-label lw-lab-label-left">Ambient</span><span class="lw-lab-label lw-lab-label-right">Illuminated</span><span class="lw-lab-divider" aria-hidden="true"><span></span></span><input class="lw-lab-range" type="range" min="0" max="100" value="50" aria-label="Reveal illuminated interior"></div><p class="lw-lab-caption">Drag or use arrow keys to reveal the lighting effect.</p></div>
+    </div></section>
     <section class="section d-catalog" id="catalog"><div class="container"><div class="section-heading reveal"><div><span class="eyebrow">Product families</span><h2 class="serif">A range for every line<br>of light.</h2></div><p class="lead">Start with the application. Then compare the product family, light appearance and installation requirements.</p></div>
       <div class="d-category-grid"><article class="reveal"><span>01 / Integrated lines</span><h3>LED Strip</h3><p>Flexible lighting for coves, joinery and shelves.</p></article><article class="reveal"><span>02 / Seamless details</span><h3>COB LED Strip</h3><p>Continuous-looking light for close-view architectural details.</p></article><article class="reveal"><span>03 / Visible forms</span><h3>LED Neon Flex</h3><p>A luminous line for facades, signage and curves.</p></article><article class="reveal"><span>04 / Backlit surfaces</span><h3>LED Sheet</h3><p>Even illumination behind stone, panels and lightboxes.</p></article></div>
       <div class="d-catalog-cta reveal"><p>Have a specification or sourcing brief already?</p><a href="#contact">Send your requirements <span>↗</span></a></div>
     </div></section>
+    <section class="section lw-finder" id="product-finder" aria-labelledby="finder-title"><div class="container lw-finder-layout">
+      <div class="lw-finder-intro reveal"><span class="eyebrow">Product finder</span><h2 class="serif" id="finder-title">Start with the effect you need.</h2><p>Choose an application to see a useful starting point. Final product selection depends on the installation conditions and verified specifications.</p></div>
+      <div class="lw-finder-choices reveal" role="group" aria-label="Choose a lighting effect"><button class="is-active" type="button" data-lw-effect="concealed" aria-pressed="true"><span>01</span><strong>Concealed line</strong><small>Coves, shelves and joinery</small></button><button type="button" data-lw-effect="seamless" aria-pressed="false"><span>02</span><strong>Seamless detail</strong><small>Close-view continuous light</small></button><button type="button" data-lw-effect="outline" aria-pressed="false"><span>03</span><strong>Visible outline</strong><small>Curves, signs and façades</small></button><button type="button" data-lw-effect="backlit" aria-pressed="false"><span>04</span><strong>Backlit surface</strong><small>Stone, panels and lightboxes</small></button></div>
+      <div class="lw-finder-result reveal" aria-live="polite"><div class="lw-finder-image"><img id="lw-finder-image" src="assets/led-strip/application-a.webp" alt="Concealed linear lighting application" loading="lazy"></div><span class="eyebrow">Suggested family</span><h3 class="serif" id="lw-finder-name">LED Strip</h3><p id="lw-finder-reason">A flexible starting point for integrated lines in coves, shelves and joinery.</p><div class="lw-finder-actions"><a id="lw-finder-detail" href="led-strip.html">View product details</a><a id="lw-finder-enquire" href="#contact">Send this brief</a></div></div>
+    </div></section>
     <section class="section d-process" id="process"><div class="container"><div class="section-heading reveal"><div><span class="eyebrow">For project buyers</span><h2 class="serif">From lighting intent<br>to product shortlist.</h2></div><p class="lead">Tell us where the light goes and what it needs to achieve. We can narrow the options together.</p></div><div class="d-process-grid"><article class="reveal"><span>01 / Explore</span><h3>Choose the effect.</h3><p>Browse formats by appearance and application.</p></article><article class="reveal"><span>02 / Define</span><h3>Share the brief.</h3><p>Include the environment, quantity and any custom requirements.</p></article><article class="reveal"><span>03 / Review</span><h3>Compare the fit.</h3><p>Review product information and samples for your project.</p></article></div></div></section>
+    <section class="section lw-planning" id="planning" aria-labelledby="planning-title"><div class="container lw-planning-layout"><div class="reveal"><span class="eyebrow">Before you specify</span><h2 class="serif" id="planning-title">The questions that shape a better brief.</h2><p>These points help a project team move from a visual reference to a product discussion.</p><a class="lw-text-link" href="#contact">Ask about your project</a></div><div class="lw-planning-questions reveal"><details><summary>LED Strip or COB LED Strip?</summary><p>Start with viewing distance and the desired appearance. COB can create a more continuous-looking line at close range; standard LED strip offers a flexible option for many concealed details. Confirm the actual result with the selected profile and diffuser.</p></details><details><summary>When should I consider LED Sheet?</summary><p>Consider it when a broad surface needs even backlighting, such as translucent stone, panels or lightboxes. Share the material, lit area and available depth to review suitability.</p></details><details><summary>What matters for exterior lighting?</summary><p>Share the mounting location, exposure to water and temperature, power access, control requirements and maintenance constraints. The correct protection rating and installation method must be checked for each project.</p></details><details><summary>What should I send for a quotation?</summary><p>Include drawings or dimensions if available, application photos, preferred light color, approximate quantity, destination and timeline. If details are still open, describe the visual goal and we can begin there.</p></details></div></div></section>
     <section class="d-enquiry" id="contact"><div class="container d-enquiry-grid"><div class="d-enquiry-intro reveal"><span class="eyebrow">Project enquiry</span><h2 class="serif">Share your<br>lighting brief.</h2><p>Share the application, quantity and timeline. We’ll help you identify a suitable LED lighting direction.</p><div class="d-enquiry-points"><span>Products & applications</span><span>Custom requirements</span><span>Technical documents</span></div></div>
-      <form class="d-enquiry-form reveal" id="d-enquiry-form"><h3>Request a Quote</h3><p>Share a few details about your project.</p><div class="d-form-row"><label>Full name <em>*</em><input name="name" type="text" autocomplete="name" required></label><label>Work email <em>*</em><input name="email" type="email" autocomplete="email" required></label></div><div class="d-form-row"><label>Company <em>*</em><input name="company" type="text" autocomplete="organization" required></label><label>Product interest<select name="product"><option value="Not sure yet">Not sure yet</option><option>LED Strip</option><option>COB LED Strip</option><option>LED Neon Flex</option><option>LED Sheet</option></select></label></div><label>Estimated quantity or project size<input name="quantity" type="text" placeholder="Optional"></label><label>Project details <em>*</em><textarea name="details" rows="4" placeholder="Application, environment, customization needs, timeline…" required></textarea></label><button class="button button-solid" type="submit">Request a Quote →</button><small class="d-prototype-note">Preview form: no message will be sent.</small><p class="d-form-status" id="d-form-status" role="status" hidden></p><p class="d-direct-email">Prefer email? <a href="mailto:sales1@lumewoven.com">sales1@lumewoven.com</a></p></form>
+      <form class="d-enquiry-form reveal" id="d-enquiry-form"><h3>Request a Quote</h3><p>Share a few details about your project.</p><div class="d-form-row"><label>Full name <em>*</em><input name="name" type="text" autocomplete="name" required></label><label>Work email <em>*</em><input name="email" type="email" autocomplete="email" required></label></div><div class="d-form-row"><label>Company <em>*</em><input name="company" type="text" autocomplete="organization" required></label><label>Product interest<select name="product"><option value="Not sure yet">Not sure yet</option><option>LED Strip</option><option>COB LED Strip</option><option>LED Neon Flex</option><option>LED Sheet</option></select></label></div><label>Estimated quantity or project size<input name="quantity" type="text" placeholder="Optional"></label><label>Project details <em>*</em><textarea name="details" rows="4" placeholder="Application, environment, customization needs, timeline…" required></textarea></label><button class="button button-solid" type="submit">Request a Quote →</button><small class="d-prototype-note">Opens an email draft. Press Send in your email app to deliver it.</small><p class="d-form-status" id="d-form-status" role="status" hidden></p><p class="d-direct-email">Prefer email? <a href="mailto:sales1@lumewoven.com">sales1@lumewoven.com</a></p></form>
     </div></section>${footer()}`,
   e: `${sharedHeader([['Products','#products'],['Applications','#applications'],['Projects','#applications'],['Resources','#products']], 'Contact Us')}
     <section class="hero" aria-labelledby="hero-title"><div class="hero-image"></div><div class="container hero-content"><span class="eyebrow">Architectural LED lighting solutions</span><h1 class="serif" id="hero-title">See space in<br>a different light.</h1><p class="lead">Explore how flexible LED lighting changes the feeling of a room, façade or retail environment.</p><a class="button button-solid" href="#applications">Explore Applications →</a></div>
@@ -192,78 +202,5 @@ if (theme === 'd') {
   if (requestedProduct && [...productSelect.options].some(option => option.value === requestedProduct)) {
     productSelect.value = requestedProduct;
     if (location.hash === '#contact') requestAnimationFrame(() => document.querySelector('#contact').scrollIntoView());
-  }
-  document.querySelector('#d-enquiry-form').addEventListener('submit', event => {
-    event.preventDefault();
-    const details = new FormData(event.currentTarget);
-    const status = document.querySelector('#d-form-status');
-    status.hidden = false;
-    status.textContent = `Enquiry preview prepared for ${details.get('company')} (${details.get('product')}). No message was sent from this demo.`;
-  });
-  const descriptions = {'COB LED Strip':'Seamless illumination for clean architectural lines.','LED Neon Flex':'A luminous flexible form for visible features.','LED Strip':'Flexible illumination for general and decorative applications.'};
-  const colors = {'COB LED Strip':'#ffbd71','LED Neon Flex':'#e8f0ff','LED Strip':'#ffd8a1'};
-  let active = 'COB LED Strip';
-  document.querySelectorAll('[data-product]').forEach(button => button.addEventListener('click', () => {
-    active = button.dataset.product;
-    document.querySelectorAll('[data-product]').forEach(b => b.classList.toggle('selected', b === button));
-    document.querySelector('#product-description').textContent = descriptions[active];
-    draw();
-  }));
-  const canvas = document.querySelector('#reel-canvas');
-  if (canvas) {
-  const context = canvas.getContext('2d');
-  let rotX = -.22, rotY = -.65, dragging = false, lastX = 0, lastY = 0;
-  function sizeCanvas() {
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.round(canvas.clientWidth*dpr);
-    canvas.height = Math.round(canvas.clientHeight*dpr);
-    context.setTransform(dpr,0,0,dpr,0,0);
-    draw();
-  }
-  function project(x,y,z) {
-    const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
-    const x1=x*cy+z*sy, z1=-x*sy+z*cy;
-    const y2=y*cx-z1*sx, z2=y*sx+z1*cx;
-    const scale=Math.min(canvas.clientWidth,canvas.clientHeight)*.255*4/(4-z2);
-    return {x:canvas.clientWidth/2+x1*scale,y:canvas.clientHeight/2+y2*scale,z:z2,scale};
-  }
-  function poly(points,fill) {
-    context.beginPath();context.moveTo(points[0].x,points[0].y);
-    for(let i=1;i<points.length;i++)context.lineTo(points[i].x,points[i].y);
-    context.closePath();context.fillStyle=fill;context.fill();
-  }
-  function draw() {
-    const w=canvas.clientWidth,h=canvas.clientHeight;
-    if(!w||!h)return;
-    context.clearRect(0,0,w,h);
-    const faces=[],n=64,outer=1.3,inner=.66,zFront=.23,zBack=-.23;
-    for(let i=0;i<n;i++){
-      const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;
-      const pt=(r,t,z)=>project(Math.cos(t)*r,Math.sin(t)*r,z);
-      const add=(v,fill)=>faces.push({v,depth:v.reduce((s,p)=>s+p.z,0)/v.length,fill});
-      add([pt(outer,a,zBack),pt(outer,b,zBack),pt(inner,b,zBack),pt(inner,a,zBack)],'#101115');
-      add([pt(outer,a,zFront),pt(outer,b,zFront),pt(inner,b,zFront),pt(inner,a,zFront)],i%8===0?'#252329':'#18171b');
-      add([pt(outer,a,zBack),pt(outer,b,zBack),pt(outer,b,zFront),pt(outer,a,zFront)],'#292328');
-      add([pt(inner,a,zBack),pt(inner,b,zBack),pt(inner,b,zFront),pt(inner,a,zFront)],'#0d0c10');
-    }
-    faces.sort((a,b)=>a.depth-b.depth).forEach(f=>poly(f.v,f.fill));
-    const light=colors[active];
-    context.save();context.shadowColor=light;context.shadowBlur=18;
-    for(let i=0;i<40;i++){
-      const a=i*2*Math.PI/40,p=project(Math.cos(a)*.99,Math.sin(a)*.99,.245);
-      if(p.z<-.15)continue;
-      context.beginPath();context.arc(p.x,p.y,Math.max(2,p.scale*.025),0,Math.PI*2);context.fillStyle=light;context.fill();
-    }
-    context.restore();
-    const hub=project(0,0,.26);context.beginPath();context.arc(hub.x,hub.y,Math.min(w,h)*.055,0,Math.PI*2);context.fillStyle='#0b0b0d';context.fill();context.strokeStyle='#51484a';context.lineWidth=3;context.stroke();
-  }
-  canvas.addEventListener('pointerdown', e => {dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove', e => {if(!dragging)return;rotY+=(e.clientX-lastX)*.008;rotX=Math.max(-1.1,Math.min(1.1,rotX+(e.clientY-lastY)*.008));lastX=e.clientX;lastY=e.clientY;draw()});
-  canvas.addEventListener('pointerup',()=>dragging=false);
-  canvas.addEventListener('pointercancel',()=>dragging=false);
-  addEventListener('resize',sizeCanvas);
-  sizeCanvas();
-  let lastScroll=scrollY;
-  addEventListener('scroll',()=>{if(reducedMotion||dragging)return;const change=scrollY-lastScroll;lastScroll=scrollY;if(Math.abs(change)<150){rotY+=change*.0005;draw()}},{passive:true});
   }
 }
