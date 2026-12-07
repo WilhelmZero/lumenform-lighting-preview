@@ -1,0 +1,15 @@
+/*
+Theme Name: LumeWoven Lighting
+Description: LumeWoven identity for the architectural LED lighting site.
+Template: lumenform
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 8.0
+Text Domain: lumewoven
+*/
+body.admin-bar .site-header{top:32px}
+@media(max-width:782px){body.admin-bar .site-header{top:46px}}
+.lf-generic{padding:120px 24px 60px;max-width:1000px;margin:auto}
+.site-header .brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:.17em}
+.site-header .brand-mark{width:32px;height:32px;flex:none}
+@media(max-width:700px){.site-header .brand{gap:7px;letter-spacing:.12em}.site-header .brand-mark{width:26px;height:26px}}

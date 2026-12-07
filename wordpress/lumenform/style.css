@@ -1,0 +1,11 @@
+/*
+Theme Name: LumeWoven Lighting
+Description: Architectural LED lighting theme with editable WordPress pages and product studio interactions.
+Version: 1.0.3
+Requires at least: 6.5
+Requires PHP: 8.0
+Text Domain: lumenform
+*/
+body.admin-bar .site-header { top:32px; }
+@media(max-width:782px){body.admin-bar .site-header {top:46px;}}
+.lf-generic {padding:120px 24px 60px;max-width:1000px;margin:auto;}

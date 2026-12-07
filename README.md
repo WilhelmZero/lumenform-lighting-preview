@@ -1,6 +1,24 @@
 # LED lighting WordPress website concepts
 
-Three English homepage concepts for a B2B LED lighting manufacturer selling to European and North American buyers. These are visual references, not installable WordPress themes. The brand name **LUMENFORM** is a placeholder.
+## Hostinger WordPress
+
+The WordPress version is deployed to https://lumewoven.com/ using the active LumeWoven child theme in `wordpress/lumewoven/`. It inherits the existing site layout and product pages from `wordpress/lumenform/` while replacing the public brand, logo and site title. Brand assets are in `interactive/assets/brand/`.
+
+The theme imports Home and four product pages into WordPress. Edit their Custom HTML blocks under Pages, preserving structural IDs and classes. The enquiry form remains a preview. Build and editing details are in [wordpress/README.md](./wordpress/README.md). Target details are recorded in `.hostinger/site.json`; no credentials are stored there.
+
+## Cloudflare Pages deployment
+
+The site was deployed on 2026-11-19 to https://lumenform-lighting.pages.dev/ using a direct upload of `interactive/`. The production branch is `main`. No custom domain is configured. The enquiry form remains a local preview and does not send messages.
+
+To publish updates after logging into the intended Cloudflare account:
+
+```powershell
+npx wrangler pages deploy interactive --project-name lumenform-lighting --branch main
+```
+
+`wrangler.jsonc` records the Pages project and output directory. This direct-upload project currently requires manual deployment; GitHub pushes continue to publish only to the existing GitHub Pages preview.
+
+Three English homepage concepts for a B2B LED lighting manufacturer selling to European and North American buyers. The live WordPress site uses the **LUMEWOVEN** brand.
 
 The product scope follows [VH Smart Lighting](https://www.vhlighting.com/): LED strip, COB LED strip, LED neon strip, LED sheet, flexible wall washer, and grow light, with OEM/ODM enquiries.
 

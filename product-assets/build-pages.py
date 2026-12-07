@@ -16,12 +16,13 @@ TEMPLATE = """<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore {name} product imagery and architectural applications for project enquiries.">
-  <title>{name} — LUMENFORM</title>
+  <title>{name} — LUMEWOVEN</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/lumewoven-mark.svg">
   <link rel="stylesheet" href="product-page.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./?theme=d" aria-label="Lumenform home">LUMENFORM</a>
+    <a class="brand" href="./?theme=d" aria-label="LumeWoven home"><img class="brand-mark" src="assets/brand/lumewoven-mark.svg" alt="">LUMEWOVEN</a>
     <nav class="nav" aria-label="Main navigation">
       <a href="./?theme=d#catalog">Products</a><a href="./?theme=d#applications">Applications</a><a href="./?theme=d#process">OEM / ODM</a><a href="./?theme=d#contact">Enquiry</a>
     </nav>
@@ -53,7 +54,7 @@ TEMPLATE = """<!doctype html>
     </section>
     <section class="closing" aria-labelledby="closing-title"><div class="container closing-grid"><div><span class="eyebrow">PROJECT ENQUIRY</span><h2 id="closing-title">Tell us what you<br>want to illuminate.</h2></div><div><p>Share the application, dimensions, environment and desired light effect so suitable product options can be discussed.</p><a class="button button-filled" href="{quote_url}">Request a Quote <span aria-hidden="true">↗</span></a></div></div></section>
   </main>
-  <footer class="site-footer container"><span>LUMENFORM · {name_upper} CONCEPT</span><span>Visual concepts based on supplied reference imagery. Confirm product details before production use.</span></footer>
+  <footer class="site-footer container"><span>LUMEWOVEN · {name_upper} CONCEPT</span><span>Visual concepts based on supplied reference imagery. Confirm product details before production use.</span></footer>
 </body>
 </html>
 """

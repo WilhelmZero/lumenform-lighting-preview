@@ -8,11 +8,11 @@ document.querySelectorAll('[data-theme-link]').forEach(link => {
 
 const sharedHeader = (items, label = 'Contact Us') => `
   <header class="site-header">
-    <a class="brand" href="?theme=${theme}" aria-label="Lumenform home">LUMENFORM</a>
+    <a class="brand" href="?theme=${theme}" aria-label="LumeWoven home"><img class="brand-mark" src="assets/brand/lumewoven-mark.svg" alt="">LUMEWOVEN</a>
     <nav class="nav" aria-label="Main navigation">${items.map(([name, href]) => `<a href="${href}">${name}</a>`).join('')}</nav>
     <a class="header-cta" href="#contact">${label} ↗</a>
   </header>`;
-const footer = () => `<footer class="footer container"><span>LUMENFORM · Interactive design concept</span><span>LED lighting website exploration</span></footer>`;
+const footer = () => `<footer class="footer container"><span>LUMEWOVEN · LED Lighting</span><span>LED lighting website exploration</span></footer>`;
 
 const pages = {
   d: `${sharedHeader([['Products','#products'],['Applications','#applications'],['OEM / ODM','#process'],['Enquiry','#contact']], 'Request a Quote')}
