@@ -12,4 +12,6 @@ body.admin-bar .site-header{top:32px}
 .lf-generic{padding:120px 24px 60px;max-width:1000px;margin:auto}
 .site-header .brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:.17em}
 .site-header .brand-mark{width:32px;height:32px;flex:none}
+.site-footer a,.footer a,.d-direct-email a{text-decoration:underline;text-underline-offset:3px}
+.d-direct-email{margin:12px 0 0;font-size:13px;line-height:1.5}
 @media(max-width:700px){.site-header .brand{gap:7px;letter-spacing:.12em}.site-header .brand-mark{width:26px;height:26px}}

@@ -26,7 +26,7 @@ TEMPLATE = """<!doctype html>
     <nav class="nav" aria-label="Main navigation">
       <a href="./?theme=d#catalog">Products</a><a href="./?theme=d#applications">Applications</a><a href="./?theme=d#process">OEM / ODM</a><a href="./?theme=d#contact">Enquiry</a>
     </nav>
-    <a class="header-cta" href="{quote_url}">Request a Quote ↗</a>
+    <a class="header-cta" href="mailto:sales1@lumewoven.com?subject={quote_subject}">Request a Quote ↗</a>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -54,7 +54,7 @@ TEMPLATE = """<!doctype html>
     </section>
     <section class="closing" aria-labelledby="closing-title"><div class="container closing-grid"><div><span class="eyebrow">PROJECT ENQUIRY</span><h2 id="closing-title">Tell us what you<br>want to illuminate.</h2></div><div><p>Share the application, dimensions, environment and desired light effect so suitable product options can be discussed.</p><a class="button button-filled" href="{quote_url}">Request a Quote <span aria-hidden="true">↗</span></a></div></div></section>
   </main>
-  <footer class="site-footer container"><span>LUMEWOVEN · {name_upper} CONCEPT</span><span>Visual concepts based on supplied reference imagery. Confirm product details before production use.</span></footer>
+  <footer class="site-footer container"><span>LUMEWOVEN · {name_upper} CONCEPT</span><span>Contact: <a href="mailto:sales1@lumewoven.com">sales1@lumewoven.com</a></span></footer>
 </body>
 </html>
 """
@@ -64,6 +64,6 @@ for product in PRODUCTS:
     cards = [("hero", *product["cards"][0]), ("application-a", *product["cards"][1]), ("application-b", *product["cards"][2])]
     card_html = "\n".join(f'<article class="application-card{" wide" if i == 0 else ""}"><img src="assets/{product["slug"]}/{file}.webp" alt="{escape(alt)}" loading="lazy"><div class="application-label"><span>{escape(kicker)}</span><h3>{escape(title)}</h3></div></article>' for i, (file, kicker, title, alt) in enumerate(cards))
     values = {key: value for key, value in product.items() if key not in ("uses", "cards")}
-    values.update(name_upper=name.upper(), quote_url=f'./?theme=d&amp;product={quote(name)}#contact', hero_alt=product["cards"][0][2], use_items="".join(f"<li>{escape(item)}</li>" for item in product["uses"]), cards=card_html)
+    values.update(name_upper=name.upper(), quote_url=f'./?theme=d&amp;product={quote(name)}#contact', quote_subject=quote(name+' enquiry'), hero_alt=product["cards"][0][2], use_items="".join(f"<li>{escape(item)}</li>" for item in product["uses"]), cards=card_html)
     (ROOT / f'{product["slug"]}.html').write_text(TEMPLATE.format(**values), encoding="utf-8")
     print(f'Built {product["slug"]}.html')
