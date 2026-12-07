@@ -8,7 +8,9 @@ add_action('wp_head',function(){
     echo '<link rel="icon" type="image/svg+xml" href="'.esc_url(get_stylesheet_directory_uri().'/assets/lumewoven-mark.svg?v=4').'">' . "\n";
 },99);
 add_filter('the_content',function($content){
-    if(!is_front_page()){return $content;}
+    if(!is_front_page()){
+        return str_replace(array('PRODUCT & APPLICATION CONCEPT','STUDIO CONCEPT',' STRIP CONCEPT',' FLEX CONCEPT',' SHEET CONCEPT'),array('PRODUCT & APPLICATIONS','PRODUCT VIEW',' STRIP',' FLEX',' SHEET'),$content);
+    }
     $content=str_replace(
         array(
             'Flexible lines for general and decorative applications.',
