@@ -1,6 +1,6 @@
 # LUMEWOVEN identity
 
-The mark combines an architectural **L** with a continuous **W** light path. The lit terminal and two short rays suggest illumination without relying on a bulb pictogram. Warm champagne gold (`#E9BC83`) and ivory (`#F8F2E9`) match the site's dark architectural palette. The flat vector artwork also has a single-color form.
+The **Light Well** mark uses two opposing, bent light strips to frame an open center. Its dark void suggests an architectural aperture; the two offset paths suggest light moving through a space. The form stays legible at favicon size and in one color, without relying on a literal bulb, sparkle, or initials.
 
 - `lumewoven-mark.svg`: square symbol for favicon, social avatar and compact applications.
 - `lumewoven-logo.svg`: horizontal symbol and wordmark for a dark background.

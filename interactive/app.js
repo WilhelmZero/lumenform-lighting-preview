@@ -8,7 +8,7 @@ document.querySelectorAll('[data-theme-link]').forEach(link => {
 
 const sharedHeader = (items, label = 'Contact Us') => `
   <header class="site-header">
-    <a class="brand" href="?theme=${theme}" aria-label="LumeWoven home"><img class="brand-mark" src="assets/brand/lumewoven-mark.svg?v=2" alt="">LUMEWOVEN</a>
+    <a class="brand" href="?theme=${theme}" aria-label="LumeWoven home"><img class="brand-mark" src="assets/brand/lumewoven-mark.svg?v=4" alt="">LUMEWOVEN</a>
     <nav class="nav" aria-label="Main navigation">${items.map(([name, href]) => `<a href="${href}">${name}</a>`).join('')}</nav>
     <a class="header-cta" href="mailto:sales1@lumewoven.com?subject=Product%20enquiry">${label} ↗</a>
   </header>`;

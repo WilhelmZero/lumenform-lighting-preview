@@ -5,7 +5,7 @@ add_action('init',function(){
     if(get_option('blogname')==='LUMENFORM'){update_option('blogname','LUMEWOVEN');}
 },5);
 add_action('wp_head',function(){
-    echo '<link rel="icon" type="image/svg+xml" href="'.esc_url(get_stylesheet_directory_uri().'/assets/lumewoven-mark.svg?v=2').'">' . "\n";
+    echo '<link rel="icon" type="image/svg+xml" href="'.esc_url(get_stylesheet_directory_uri().'/assets/lumewoven-mark.svg?v=4').'">' . "\n";
 },99);
 add_filter('the_content',function($content){
     if(!is_front_page()){return $content;}
@@ -48,7 +48,7 @@ add_filter('the_content',function($content){
 add_action('wp_enqueue_scripts',function(){
     wp_dequeue_style('lf-theme');
     wp_deregister_style('lf-theme');
-    wp_enqueue_style('lw-refinements',get_stylesheet_uri(),array('lf-layout'),'1.2.1');
+    wp_enqueue_style('lw-refinements',get_stylesheet_uri(),array('lf-layout'),'1.3.0');
     wp_enqueue_style('lw-ui',get_stylesheet_directory_uri().'/assets/ui.css',array('lw-refinements'),'1.2.0');
     wp_enqueue_script('lw-ui',get_stylesheet_directory_uri().'/assets/ui.js',is_front_page()?array('lf-interactions'):array(),'1.2.0',true);
 },30);
