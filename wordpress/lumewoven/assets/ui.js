@@ -119,7 +119,7 @@
     const note = form.querySelector('.d-prototype-note');
     const status = form.querySelector('#d-form-status');
     const backend = window.LumewovenUI?.ajaxUrl && window.LumewovenUI?.nonce;
-    if (note && backend) note.textContent = 'Your request will be sent to the LumeWoven team.';
+    if (note && backend) note.textContent = 'Your enquiry will be recorded for our team.';
     if (!form.querySelector('[name="website"]')) {
       const trap = document.createElement('input');
       trap.name = 'website';

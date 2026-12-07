@@ -47,6 +47,7 @@ add_filter('the_content',function($content){
         $content
     );
     $content=preg_replace('~<a\b[^>]*class="[^"]*hero-text-link[^"]*"[^>]*>.*?</a>~is','',$content,1);
+    $content=str_replace('Preview form: no message will be sent.','Your enquiry will be recorded for our team.',$content);
     $enhancements=file_get_contents(get_stylesheet_directory().'/home-enhancements.html');
     if($enhancements){
         $enhancements=str_replace('{{LF_ASSET}}assets/light-lab-',esc_url(get_stylesheet_directory_uri().'/assets/light-lab-'),$enhancements);
