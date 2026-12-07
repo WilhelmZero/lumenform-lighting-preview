@@ -15,17 +15,11 @@ const sharedHeader = (items, label = 'Contact Us') => `
 const footer = () => `<footer class="footer container"><span>LUMEWOVEN · LED Lighting</span><span>Contact: <a href="mailto:sales1@lumewoven.com">sales1@lumewoven.com</a></span></footer>`;
 
 const pages = {
-  d: `${sharedHeader([['Products','#products'],['Applications','#applications'],['OEM / ODM','#process'],['Enquiry','#contact']], 'Request a Quote')}
+  d: `${sharedHeader([['Products','#catalog'],['Applications','#applications'],['OEM / ODM','#process'],['Enquiry','#contact']], 'Request a Quote')}
     <section class="hero" aria-labelledby="hero-title"><div class="hero-image"></div><div class="hero-light-image" aria-hidden="true"></div><div class="hero-light-halo" aria-hidden="true"></div><div class="container hero-content">
       <div class="eyebrow">Flexible LED solutions</div><h1 class="serif" id="hero-title">Shape light.<br>Shape what’s next.</h1>
       <p class="lead">Flexible LED lighting for architects, distributors and projects that demand more design freedom.</p>
-      <div class="hero-actions"><a class="button button-solid" href="#contact">Request a Quote <span>↗</span></a><a class="button button-outline" href="#applications">See applications</a><a class="hero-text-link" href="#products">Explore in 3D ↓</a></div>
-    </div></section>
-    <section class="section model-section" id="products"><div class="container studio-grid">
-      <div class="model-frame reveal"><canvas id="reel-canvas" aria-label="Interactive 3D LED strip reel. Drag to rotate." role="img"></canvas><span class="model-tag">Interactive product view</span><span class="model-label">Drag to rotate · Scroll to change angle</span></div>
-      <div class="studio-copy reveal"><span class="eyebrow">Explore the range</span><h2 class="serif">See the light<br>from every angle.</h2><p class="lead">Rotate the reel and switch between lighting families to explore form and finish. Find a flexible solution for the line you have in mind.</p>
-        <div class="product-pills" role="group" aria-label="Product family"><button class="selected" data-product="COB LED Strip">COB LED Strip</button><button data-product="LED Neon Flex">LED Neon Flex</button><button data-product="LED Strip">LED Strip</button></div>
-        <p id="product-description">Seamless illumination for clean architectural lines.</p><a class="button button-outline" href="#applications">Explore applications →</a></div>
+      <div class="hero-actions"><a class="button button-solid" href="#contact">Request a Quote <span>↗</span></a><a class="button button-outline" href="#applications">See applications</a></div>
     </div></section>
     <section class="d-application-stage" id="applications" aria-labelledby="applications-title">
       <div class="d-scene-image active" data-d-image="hospitality" style="background-image:url('hero-e.png')"></div>
@@ -216,6 +210,7 @@ if (theme === 'd') {
     draw();
   }));
   const canvas = document.querySelector('#reel-canvas');
+  if (canvas) {
   const context = canvas.getContext('2d');
   let rotX = -.22, rotY = -.65, dragging = false, lastX = 0, lastY = 0;
   function sizeCanvas() {
@@ -270,4 +265,5 @@ if (theme === 'd') {
   sizeCanvas();
   let lastScroll=scrollY;
   addEventListener('scroll',()=>{if(reducedMotion||dragging)return;const change=scrollY-lastScroll;lastScroll=scrollY;if(Math.abs(change)<150){rotY+=change*.0005;draw()}},{passive:true});
+  }
 }

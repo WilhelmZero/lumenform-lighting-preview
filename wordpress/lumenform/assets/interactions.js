@@ -149,6 +149,7 @@ if (theme === 'd') {
     draw();
   }));
   const canvas = document.querySelector('#reel-canvas');
+  if (canvas) {
   const context = canvas.getContext('2d');
   let rotX = -.22, rotY = -.65, dragging = false, lastX = 0, lastY = 0;
   function sizeCanvas() {
@@ -203,4 +204,5 @@ if (theme === 'd') {
   sizeCanvas();
   let lastScroll=scrollY;
   addEventListener('scroll',()=>{if(reducedMotion||dragging)return;const change=scrollY-lastScroll;lastScroll=scrollY;if(Math.abs(change)<150){rotY+=change*.0005;draw()}},{passive:true});
+  }
 }

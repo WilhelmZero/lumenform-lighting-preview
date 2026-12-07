@@ -33,6 +33,7 @@ body.admin-bar .site-header{top:32px}
 @media(max-width:950px){.d-category-grid article{min-height:300px}.d-category-grid article::before{left:48%}.d-category-grid article::after{background:linear-gradient(90deg,#f1eee8 0%,#f1eee8 42%,#f1eee8dd 55%,transparent 85%)}.d-category-grid h3,.d-category-grid p{max-width:66%}}
 @media(max-width:700px){.d-category-grid article{min-height:235px;padding:34px 22px}.d-category-grid article>span{top:21px;left:22px}.d-category-grid article::before{left:42%}.d-category-grid article::after{background:linear-gradient(90deg,#f1eee8 0%,#f1eee8 39%,#f1eee8dd 56%,transparent 91%)}.d-category-grid h3{font-size:26px;max-width:62%;margin:25px 0 8px}.d-category-grid p{max-width:58%;font-size:12px}.d-category-grid article>a{font-size:11px;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.d-category-grid article::before{transition:none}}
+.theme-d .model-section{display:none}
 /* Editorial lighting atlas: asymmetric photography with a restrained light-follow effect. */
 .d-catalog{background:#111616;color:#f6f0e8}
 .d-catalog .eyebrow{color:#d8b487}
