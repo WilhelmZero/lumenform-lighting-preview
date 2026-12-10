@@ -43,6 +43,25 @@
     }
   }
   const motionAllowed = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionAllowed && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const light = document.createElement('span');
+    light.className = 'lw-light-pointer';
+    light.setAttribute('aria-hidden', 'true');
+    document.body.append(light);
+    let x = 0, y = 0, frame = 0;
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      x = event.clientX; y = event.clientY;
+      light.classList.add('is-visible');
+      light.classList.toggle('is-interactive', !!event.target.closest('a,button,input,select,textarea,summary'));
+      if (!frame) frame = requestAnimationFrame(() => {
+        light.style.transform = `translate3d(${x - 40}px,${y - 40}px,0)`;
+        frame = 0;
+      });
+    }, {passive:true});
+    document.documentElement.addEventListener('pointerleave', () => light.classList.remove('is-visible'));
+    window.addEventListener('blur', () => light.classList.remove('is-visible'));
+  }
   for (const card of document.querySelectorAll('.d-category-grid article')) {
     const links = Array.from(card.children).filter(child => child.tagName === 'A');
     if (links.length) {
@@ -69,11 +88,13 @@
     };
     range.addEventListener('input', () => setSplit(range.value));
     comparison.addEventListener('pointermove', event => {
-      if (event.buttons !== 1) return;
+      if (event.pointerType === 'touch') return;
       const box = comparison.getBoundingClientRect();
       setSplit(((event.clientX - box.left) / box.width) * 100);
     });
     setSplit(range.value);
+    const caption = document.querySelector('.lw-lab-caption');
+    if (caption) caption.textContent = 'Move your pointer to explore the light. Touch or arrow keys work too.';
   }
 
   const finder = document.querySelector('.lw-finder');
